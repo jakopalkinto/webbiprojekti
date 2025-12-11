@@ -1,0 +1,393 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+
+## These messages are used as headings in the recommendation doorhanger
+
+cfr-doorhanger-extension-heading = Suositeltu laajennus
+cfr-doorhanger-feature-heading = Suositeltu ominaisuus
+
+##
+
+cfr-doorhanger-extension-sumo-link =
+    .tooltiptext = Miksi näen tämän
+cfr-doorhanger-extension-cancel-button = Ei nyt
+    .accesskey = E
+cfr-doorhanger-extension-ok-button = Lisää nyt
+    .accesskey = L
+cfr-doorhanger-extension-manage-settings-button = Hallitse suositteluasetuksia
+    .accesskey = H
+cfr-doorhanger-extension-never-show-recommendation = Älä näytä tätä suositusta minulle
+    .accesskey = n
+cfr-doorhanger-extension-learn-more-link = Lue lisää
+# This string is used on a new line below the add-on name
+# Variables:
+#   $name (String) - Add-on author name
+cfr-doorhanger-extension-author = tekijältä { $name }
+# This is a notification displayed in the address bar.
+# When clicked it opens a panel with a message for the user.
+cfr-doorhanger-extension-notification = Suositus
+# .a11y-announcement is extracted in JS and announced via A11y.announce.
+cfr-doorhanger-extension-notification2 = Suositus
+    .tooltiptext = Laajennussuositus
+    .a11y-announcement = Laajennussuositus saatavilla
+# This is a notification displayed in the address bar.
+# When clicked it opens a panel with a message for the user.
+# .a11y-announcement is extracted in JS and announced via A11y.announce.
+cfr-doorhanger-feature-notification = Suositus
+    .tooltiptext = Ominaisuussuositus
+    .a11y-announcement = Ominaisuussuositus saatavilla
+
+## Add-on statistics
+## These strings are used to display the total number of
+## users and rating for an add-on. They are shown next to each other.
+
+# Variables:
+#   $total (Number) - The rating of the add-on from 1 to 5
+cfr-doorhanger-extension-rating =
+    .tooltiptext =
+        { $total ->
+            [one] { $total } tähti
+           *[other] { $total } tähteä
+        }
+# Variables:
+#   $total (Number) - The total number of users using the add-on
+cfr-doorhanger-extension-total-users =
+    { $total ->
+        [one] { $total } käyttäjä
+       *[other] { $total } käyttäjää
+    }
+
+## Firefox Accounts Message
+
+cfr-doorhanger-bookmark-fxa-header = Synkronoi kirjanmerkkisi kaikkialla.
+cfr-doorhanger-bookmark-fxa-body = Hyvä löytö! Älä jää ilman tätä kirjanmerkkiä mobiililaitteillasi. Aloita { -fxaccount-brand-name(case: "genitive") } käyttö.
+cfr-doorhanger-bookmark-fxa-body-2 = Hieno löytö! Älä jää paitsi tästä kirjanmerkistä mobiililaitteissasi. Aloita tilin käyttö.
+cfr-doorhanger-bookmark-fxa-link-text = Synkronoi kirjanmerkit nyt…
+cfr-doorhanger-bookmark-fxa-close-btn-tooltip =
+    .aria-label = Sulje-painike
+    .title = Sulje
+
+## Protections panel
+
+cfr-protections-panel-header = Selaa ilman seurantaa
+cfr-protections-panel-body = Pidä tietosi itselläsi. { -brand-short-name } suojaa sinua useilta yleisiltä seuraimilta, jotka seuraavat tekemisiäsi verkossa.
+cfr-protections-panel-link-text = Lue lisää
+
+## What's New toolbar button and panel
+
+# This string is used by screen readers to offer a text based alternative for
+# the notification icon
+cfr-badge-reader-label-newfeature = Uusi ominaisuus:
+cfr-whatsnew-button =
+    .label = Mitä uutta
+    .tooltiptext = Mitä uutta
+cfr-whatsnew-release-notes-link-text = Lue julkaisutiedote
+
+## Enhanced Tracking Protection Milestones
+
+# Variables:
+#   $blockedCount (Number) - The total count of blocked trackers. This number will always be greater than 1.
+#   $date (Datetime) - The date we began recording the count of blocked trackers
+cfr-doorhanger-milestone-heading2 =
+    { $blockedCount ->
+       *[other] { -brand-short-name } on estänyt yli <b>{ $blockedCount }</b> seurainta { DATETIME($date, month: "long", year: "numeric") } alkaen!
+    }
+cfr-doorhanger-milestone-ok-button = Näytä kaikki
+    .accesskey = N
+cfr-doorhanger-milestone-close-button = Sulje
+    .accesskey = S
+
+## DOH Message
+
+cfr-doorhanger-doh-body = Yksityisyydelläsi on merkitystä. { -brand-short-name } reitittää nyt DNS-pyynnöt suojatusti, mikäli mahdollista, kumppanipalveluun suojellaksesi sinua, kun selaat verkkoa.
+cfr-doorhanger-doh-header = Turvallisemmat, salatut DNS-haut
+cfr-doorhanger-doh-primary-button-2 = OK
+    .accesskey = O
+cfr-doorhanger-doh-secondary-button = Poista käytöstä
+    .accesskey = P
+
+## Full Video Support CFR message
+
+cfr-doorhanger-video-support-body = Videot tällä sivustolla eivät välttämättä toimi kunnolla tällä { -brand-short-name }in versiolla. Päivitä { -brand-short-name } nyt saadaksesi täyden videotuen.
+cfr-doorhanger-video-support-header = Päivitä { -brand-short-name } toistaaksesi videon
+cfr-doorhanger-video-support-primary-button = Päivitä nyt
+    .accesskey = P
+
+## VPN promotion dialog for public Wi-Fi users
+##
+## If a user is detected to be on a public Wi-Fi network, they are given a
+## bit of info about how to improve their privacy and then offered a button
+## to the Mozilla VPN page and a link to dismiss the dialog.
+
+# This header text can be explicitly wrapped.
+spotlight-public-wifi-vpn-header = Vaikuttaa siltä, että käytät julkista Wi-Fi-yhteyttä
+spotlight-public-wifi-vpn-body = Harkitse VPN-erillisverkon käyttöä piilottaaksesi sijaintisi ja selailutoimintasi. Erillisverkko suojaa yhteytesi julkisissa tiloissa kuten lentokentillä ja kahviloissa.
+spotlight-public-wifi-vpn-primary-button = Pysy yksityisenä { -mozilla-vpn-brand-name }:n avulla
+    .accesskey = S
+spotlight-public-wifi-vpn-link = Ei nyt
+    .accesskey = E
+
+## Emotive Continuous Onboarding
+
+spotlight-better-internet-header = Parempi internet alkaa sinusta
+spotlight-better-internet-body = Kun käytät { -brand-short-name }ia, äänestät avoimen ja saavutettavan internetin puolesta, joka on parempi kaikille.
+spotlight-peace-mind-header = Pidämme huolen sinusta
+spotlight-peace-mind-body = Joka kuukausi { -brand-short-name } estää keskimäärin yli 3 000 seurainta käyttäjää kohden. Koska minkään, etenkään yksityisyyteen liittyvien haittojen, kuten seurainten, ei pitäisi olla sinun ja hyvän internetin välissä.
+spotlight-pin-primary-button =
+    { PLATFORM() ->
+        [macos] Pidä Dockissa
+       *[other] Kiinnitä tehtäväpalkkiin
+    }
+spotlight-pin-secondary-button = Ei nyt
+
+## MR2022 Background Update Windows native toast notification strings.
+##
+## These strings will be displayed by the Windows operating system in
+## a native toast, like:
+##
+## <b>multi-line title</b>
+## multi-line text
+## <img>
+## [ primary button ] [ secondary button ]
+##
+## The button labels are fitted into narrow fixed-width buttons by
+## Windows and therefore must be as narrow as possible.
+
+mr2022-background-update-toast-title = Uusi { -brand-short-name }. Entistä yksityisempi. Vähemmän seuraimia. Ei kompromisseja.
+mr2022-background-update-toast-text = Kokeile uusinta { -brand-short-name }ia nyt. Päivitetty tähän mennessä vahvimmalla seurantasuojauksella.
+# This button label will be fitted into a narrow fixed-width button by
+# Windows. Try to not exceed the width of the English text (compare it
+# using a variable font like Arial): the button can only fit 1-2
+# additional characters, exceeding characters will be truncated.
+mr2022-background-update-toast-primary-button-label = Avaa { -brand-shorter-name } nyt
+# This button label will be fitted into a narrow fixed-width button by
+# Windows. Try to not exceed the width of the English text (compare it using a
+# variable font like Arial): the button can only fit 1-2 additional characters,
+# exceeding characters will be truncated.
+mr2022-background-update-toast-secondary-button-label = Muistuta minua myöhemmin
+
+## Firefox View CFR
+
+firefoxview-cfr-primarybutton = Kokeile
+    .accesskey = o
+firefoxview-cfr-secondarybutton = Ei nyt
+    .accesskey = n
+firefoxview-cfr-header-v2 = Jatka siitä mihin jäit
+firefoxview-cfr-body-v2 = Hanki äskettäin suljetut välilehdet takaisin ja siirry saumattomasti laitteiden välillä { -firefoxview-brand-name }llä.
+
+## Firefox View Spotlight
+
+firefoxview-spotlight-promo-title = Tervehdi { -firefoxview-brand-name }ä
+# “Poof” refers to the expression to convey when something or someone suddenly disappears, or in this case, reappears. For example, “Poof, it’s gone.”
+firefoxview-spotlight-promo-subtitle = Haluatko avoimen välilehden puhelimeltasi? Nappaa se. Tarvitsetko sivuston, jolla juuri vierailit? Hokkuspokkus, se on palannut { -firefoxview-brand-name }llä.
+firefoxview-spotlight-promo-primarybutton = Katso miten se toimii
+firefoxview-spotlight-promo-secondarybutton = Ohita
+
+## Colorways expiry reminder CFR
+
+colorways-cfr-primarybutton = Valitse väriteema
+    .accesskey = ä
+# "shades" refers to the different color options available to users in colorways.
+colorways-cfr-body = Väritä selaimesi { -brand-short-name }in erityisillä sävyillä, jotka ovat saaneet vaikutteita kulttuuria muuttaneista äänistä.
+colorways-cfr-header-28days = Itsenäiset äänet -väriteemat vanhenevat 16. tammikuuta
+colorways-cfr-header-14days = Itsenäiset äänet -väriteemat vanhenevat kahden viikon kuluttua
+colorways-cfr-header-7days = Itsenäiset äänet -väriteemat vanhenevat tällä viikolla
+colorways-cfr-header-today = Itsenäiset äänet -väriteemat vanhenevat tänään
+
+## Cookie Banner Handling CFR
+
+cfr-cbh-header = Sallitko { -brand-short-name }in vastata evästekyselyihin kielteisesti?
+cfr-cbh-body = { -brand-short-name } voi automattisesti vastata moniin evästekyselyihin kielteisesti.
+cfr-cbh-confirm-button = Vastaa evästepyyntöihin kieltävästi
+    .accesskey = V
+cfr-cbh-dismiss-button = Ei nyt
+    .accesskey = N
+cookie-banner-blocker-onboarding-header = { -brand-short-name } kieltäytyi juuri evästeilmoituksesta puolestasi
+cookie-banner-blocker-onboarding-body = Vähemmän häiriötekijöitä, vähemmän sinua tällä sivustolla seuraavia evästeitä.
+cookie-banner-blocker-onboarding-learn-more = Lue lisää
+
+## These strings are used in the Fox doodle Pin/set default spotlights
+
+july-jam-headline = Pidämme sinusta huolen
+july-jam-body = Joka kuukausi { -brand-short-name } estää keskimäärin 3 000+ seurainta käyttäjää kohden, jonka ansiosta sinulla on turvallinen ja nopea pääsy hyvään internetiin.
+july-jam-set-default-primary = Avaa linkit { -brand-short-name }illa
+fox-doodle-pin-headline = Tervetuloa takaisin
+# “indie” is short for the term “independent”.
+# In this instance, free from outside influence or control.
+fox-doodle-pin-body = Tässä on pieni muistutus siitä, että voit pitää suosikkiselaimesi vain yhden napsautuksen päässä.
+fox-doodle-pin-primary = Avaa linkit { -brand-short-name }illa
+fox-doodle-pin-secondary = Ei nyt
+
+## These strings are used in the Set Firefox as Default PDF Handler for Existing Users experiment
+
+set-default-pdf-handler-headline = <strong>PDF-tiedostot avataan nyt { -brand-short-name }issa.</strong> Muokkaa tai allekirjoita lomakkeita suoraan selaimessa. Muuttaksesi toimintaa, etsi asetuksista “PDF”.
+set-default-pdf-handler-primary = Selvä
+
+## FxA sync CFR
+
+fxa-sync-cfr-header = Uusi laite tulevaisuudessa?
+fxa-sync-cfr-body = Varmista, että uusimmat kirjanmerkkisi, salasanasi ja välilehdet tulevat mukanasi aina, kun avaat uuden { -brand-product-name }-selaimen.
+fxa-sync-cfr-primary = Lue lisää
+    .accesskey = L
+fxa-sync-cfr-secondary = Muistuta myöhemmin
+    .accesskey = y
+
+## Device Migration FxA Spotlight
+
+device-migration-fxa-spotlight-heavy-user-header = Älä unohda varmuuskopioida tietojasi
+device-migration-fxa-spotlight-heavy-user-body = Varmista, että tärkeät tiedot, kuten kirjanmerkit ja salasanat, päivitetään ja suojataan kaikilla laitteillasi.
+device-migration-fxa-spotlight-heavy-user-primary-button = Aloitetaan
+device-migration-fxa-spotlight-older-device-header = Mielenrauhaa { -brand-product-name }lta
+device-migration-fxa-spotlight-older-device-body = Tili pitää tärkeät tietosi ajan tasalla ja suojattuina kaikissa yhdistetyissä laitteissa.
+device-migration-fxa-spotlight-older-device-primary-button = Luo tili
+device-migration-fxa-spotlight-getting-new-device-header-2 = Uusi laite tulevaisuudessa?
+device-migration-fxa-spotlight-getting-new-device-body-2 = Noudata muutamia yksinkertaisia ohjeita tuodaksesi kirjanmerkkisi, historiasi ja salasanasi, kun aloitat uuden laitteen käytön.
+device-migration-fxa-spotlight-getting-new-device-primary-button = Kuinka varmuuskopioida omat tiedot
+device-migration-fxa-spotlight-sync-header = Selaa jäämättä mistään paitsi
+device-migration-fxa-spotlight-sync-body = Synkronoi kaikki tärkeät tietosi salauksella, kuten kirjanmerkit ja salasanat. Voit käyttää tietojasi kaikkialla missä käytät { -brand-product-name }ia.
+device-migration-fxa-spotlight-sync-primary-button = Aloita
+
+## Set as Default PDF Reader Infobar
+
+# The question portion of the following message should have the <strong> and </strong> tags surrounding it.
+pdf-default-notification-message = <strong>Asetetaanko { -brand-short-name } oletusarvoiseksi PDF-lukijaksi?</strong> Käytä { -brand-short-name }ia lukeaksesi ja muokataksesi tietokoneelle tallennettuja PDF-tiedostoja.
+pdf-default-notification-set-default-button =
+    .label = Aseta oletukseksi
+pdf-default-notification-decline-button =
+    .label = Ei nyt
+
+## Launch on login infobar notification
+
+launch-on-login-infobar-message = <strong>Avataanko { -brand-short-name } aina, kun käynnistät tietokoneen uudelleen?</strong> Nyt voit asettaa { -brand-short-name }in avautumaan automaattisesti, kun käynnistät laitteen uudelleen.
+launch-on-login-learnmore = Lue lisää
+launch-on-login-infobar-confirm-button = Kyllä, avaa { -brand-short-name }
+    .accesskey = y
+launch-on-login-infobar-reject-button = Ei nyt
+    .accesskey = n
+
+## These string variants are used when the “launch on login” infobar
+## notification is displayed for a second time.
+
+launch-on-login-infobar-final-message = <strong>Avataanko { -brand-short-name } aina, kun käynnistät tietokoneen uudelleen?</strong> Voit hallita käynnistysasetuksia etsimällä asetuksista “käynnistys”.
+launch-on-login-infobar-final-reject-button = Ei kiitos
+    .accesskey = E
+
+## Tail Fox Set Default Spotlight
+
+# This title is displayed together with the picture of a running fox with a long tail.
+# In English, this is a figure of speech meaning 'stop something from following you'.
+# If the localization of this message is challenging, consider using a simplified
+# alternative as a reference for translation: 'Keep unwanted trackers away'.
+tail-fox-spotlight-title = Pidä ärsyttävät seuraimet kaukana
+tail-fox-spotlight-subtitle = Sano hyvästit ärsyttäville mainosseuraimille ja asetu turvallisempaan, nopeampaan Internet-kokemukseen.
+tail-fox-spotlight-primary-button = Avaa linkit { -brand-short-name }illa
+tail-fox-spotlight-secondary-button = Ei nyt
+
+## Root Certificate Succession Infobar
+
+root-certificate-succession-infobar-january-message = <strong>Vanhemmissa { -brand-short-name }in versioissa saattaa ilmetä ongelmia 14. tammikuuta 2025.</strong>
+root-certificate-succession-infobar-march-message = <strong>Päivitä jatkaaksesi { -brand-short-name }in käyttöä 14. maaliskuuta 2025 jälkeen.</strong>
+root-certificate-succession-infobar-link = Miksi minun tarvitsee päivittää?
+root-certificate-succession-infobar-primary-button =
+    .label = Päivitä nyt
+    .accesskey = P
+root-certificate-succession-infobar-secondary-button =
+    .label = Myöhemmin
+    .accesskey = M
+
+## Root Certificate Succession Windows Background Notification
+
+root-certificate-windows-background-notification-title = Sinulta jäi väliin tärkeä { -brand-short-name }-päivitys
+root-certificate-windows-background-notification-subtitle = Jotkin selaimen osat lakkaavat toimimasta pian, jos et päivitä. Nyt on hyvä aika hankkia uusimmat suojauksemme ja ominaisuudet.
+root-certificate-windows-background-notification-learn-more-button = Lue lisää
+root-certificate-windows-background-notification-update-button = Päivitä { -brand-short-name }
+
+## FxA Menu Message variants
+
+fxa-menu-message-close-button =
+    .title = Sulje
+    .aria-label = Sulje
+fxa-menu-message-sign-up-button = Rekisteröidy
+fxa-menu-message-sync-devices-primary-text = Synkronoi kaikki laitteesi
+fxa-menu-message-sync-devices-secondary-text = Hyödynnä tietojasi, kuten kirjanmerkkejä ja salasanoja, kaikkialla missä käytät { -brand-short-name }ia.
+fxa-menu-message-sync-devices-collapsed-text = Synkronoi kaikki laitteesi
+fxa-menu-message-backup-data-primary-text = Varmuuskopioi selaimesi tiedot
+fxa-menu-message-backup-data-secondary-text = Suojaa automaattisesti kirjanmerkit, salasanat ja muut tiedot kaikilla laitteillasi.
+fxa-menu-message-backup-data-collapsed-text = Varmuuskopioi selaimen tiedot
+fxa-menu-message-backup-sync-primary-text = Pidä tietosi turvassa ja synkronoituna
+fxa-menu-message-backup-sync-secondary-text = Synkronointi varmuuskopioi suurimman osan tiedoistasi, jotta voit käyttää niitä kaikkialla, missä käytät { -brand-short-name }ia.
+fxa-menu-message-backup-sync-collapsed-text = Synkronoi ja varmuuskopioi tiedot
+fxa-menu-message-mobile-primary-text = Lähetä välilehdet puhelimeesi
+fxa-menu-message-mobile-secondary-text = Jatka heti siitä, mihin jäit, kun synkronoit välilehdet mobiililaitteen kanssa.
+fxa-menu-message-mobile-collapsed-text = Synkronoi puhelimesi kanssa
+
+## Multi-CTA Fox Doodle Spotlight
+
+multi-cta-fox-doodle-title = Tervetuloa takaisin
+multi-cta-fox-doodle-set-default-checkbox = Aseta { -brand-short-name } oletukseksi
+multi-cta-fox-doodle-pin-startmenu-checkbox = Kiinnitä { -brand-short-name } Käynnistä-valikkoon
+multi-cta-fox-doodle-pin-checkbox =
+    { PLATFORM() ->
+        [macos] Pidä { -brand-short-name } Dockissa
+       *[other] Kiinnitä { -brand-short-name } tehtäväpalkkiin
+    }
+multi-cta-fox-doodle-start-browsing-primary-button-label = Aloita selaaminen
+multi-cta-fox-doodle-main-browser-primary-button-label = Aseta { -brand-short-name } oletusselaimeksi
+multi-cta-fox-doodle-quick-reminder-subtitle = Tässä on pieni muistutus siitä, että voit pitää suosikkiselaimesi vain yhden napsautuksen päässä.
+multi-cta-fox-doodle-privacy-focused-subtitle =
+    { PLATFORM() ->
+        [macos] Pidä yksityisyyteen keskittyvä suosikkiselaimesi vain yhden napsautuksen päässä. Aseta { -brand-short-name } oletusselaimeksi linkkien avaamiseen ja pidä se Dockissa.
+       *[other] Pidä yksityisyyteen keskittyvä suosikkiselaimesi vain yhden napsautuksen päässä. Aseta { -brand-short-name } oletusselaimeksi linkkien avaamiseen ja kiinnitä se tehtäväpalkkiin.
+    }
+multi-cta-fox-doodle-msix-privacy-focused-subtitle = Pidä yksityisyyteen keskittyvä suosikkiselaimesi vain yhden napsautuksen päässä. Aseta { -brand-short-name } oletusselaimeksi linkkien avaamiseen ja kiinnitä se tehtäväpalkkiin sekä Käynnistä-valikkoon.
+gj��q      i GUi GUH�+�i N4   �    a,:https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/ms-language-packs/2999c3ac-9502-419c-97ea-e1448403947d.ftl strongly-framed 1 security-info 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 request-method GET response-head HTTP/2 200 
+x-guploader-uploadid: AAwnv3IhS3ThfxLBKbe_lBOhZjvWrh9IF4OGFsQL7uPWuxJulZrTLOrX8GR78HAEfOtYjSPX
+x-goog-generation: 1733172924798938
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 19185
+x-goog-hash: crc32c=/MMXBg==, md5=29YT53A+9BDEGddykUuYpQ==
+x-goog-storage-class: STANDARD
+server: UploadServer
+expires: Mon, 06 Oct 2025 17:24:09 GMT
+cache-control: public, max-age=3600
+last-modified: Mon, 02 Dec 2024 20:55:24 GMT
+etag: "dbd613e7703ef410c419d772914b98a5"
+content-type: application/octet-stream
+accept-ranges: bytes
+date: Fri, 21 Nov 2025 11:04:54 GMT
+via: 1.1 varnish
+age: 1841
+x-served-by: cache-bma-essb1270050-BMA
+x-cache: HIT
+x-cache-hits: 2
+x-timer: S1763723095.926949,VS0,VE0
+content-length: 19185
+X-Firefox-Spdy: h2
+ original-response-headers x-guploader-uploadid: AAwnv3IhS3ThfxLBKbe_lBOhZjvWrh9IF4OGFsQL7uPWuxJulZrTLOrX8GR78HAEfOtYjSPX
+x-goog-generation: 1733172924798938
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 19185
+x-goog-hash: crc32c=/MMXBg==
+x-goog-hash: md5=29YT53A+9BDEGddykUuYpQ==
+x-goog-storage-class: STANDARD
+server: UploadServer
+expires: Mon, 06 Oct 2025 17:24:09 GMT
+cache-control: public, max-age=3600
+last-modified: Mon, 02 Dec 2024 20:55:24 GMT
+etag: "dbd613e7703ef410c419d772914b98a5"
+content-type: application/octet-stream
+accept-ranges: bytes
+date: Fri, 21 Nov 2025 11:04:54 GMT
+via: 1.1 varnish
+age: 1841
+x-served-by: cache-bma-essb1270050-BMA
+x-cache: HIT
+x-cache-hits: 2
+x-timer: S1763723095.926949,VS0,VE0
+content-length: 19185
+X-Firefox-Spdy: h2
+ ctid 1 net-response-time-onstart 93 net-response-time-onstop 100   J�

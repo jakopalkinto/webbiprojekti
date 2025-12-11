@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fi-fi">
+<head>
+    <meta charset="utf-8">
+    <meta name="generator" content="Hugo 0.40.1" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1">
+    <link rel="icon" type="image/png" href="//petrit.net/Linux-kurssi/favicon.png" />
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,700" type="text/css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/styles/github.min.css">
+    <link rel="stylesheet" href="//petrit.net/Linux-kurssi/css/styles-bluebook.css">
+    <link rel="stylesheet" href="//petrit.net/Linux-kurssi/css/tomorrow-night.css" type="text/css" />
+    
+    <title>Pakettien asentaminen - Linux-kurssi</title>
+</head>
+<body id="pakettien-asentaminen">
+    <header id="header">
+        <h1 class="sitetitle"><a href="//petrit.net/Linux-kurssi/"><span>Linux-kurssi</span></a></h1>
+
+        
+        
+        <ul class="section-menu">
+        
+            <li class="section-menu-item"><a href="//petrit.net/Linux-kurssi/johdanto/">Johdanto</a></li>
+        
+            <li class="section-menu-item active"><a href="//petrit.net/Linux-kurssi/jarjestelma/">Järjestelmä</a></li>
+        
+            <li class="section-menu-item"><a href="//petrit.net/Linux-kurssi/graafinen/">Graafinen käyttöliittymä</a></li>
+        
+            <li class="section-menu-item"><a href="//petrit.net/Linux-kurssi/ohjelmistot/">Ohjelmistot</a></li>
+        
+            <li class="section-menu-item"><a href="//petrit.net/Linux-kurssi/komentorivi/">Komentorivi</a></li>
+        
+            <li class="section-menu-item"><a href="//petrit.net/Linux-kurssi/palvelimet/">Palvelimet</a></li>
+        
+            <li class="section-menu-item"><a href="//petrit.net/Linux-kurssi/tyokalut/">Työkalut</a></li>
+        
+        </ul>
+        
+        <div class="sitelogo">
+            <img src="//petrit.net/Linux-kurssi/images/Awesome-Tux.svg" alt="Linux-kurssi">
+        </div>
+        
+    </header>
+
+
+    <div class="main">
+
+    <nav class="toc">
+        
+        <h2 class="toc-section"><a href="//petrit.net/Linux-kurssi/jarjestelma/">Järjestelmä</a></h2>
+        <ul class="toc-section-list">
+            
+                <li class=""><a href="//petrit.net/Linux-kurssi/jarjestelma/tiedostojarjestelma/">Tiedostojärjestelmä</a></li>
+            
+                <li class=""><a href="//petrit.net/Linux-kurssi/jarjestelma/kayttajatunnukset/">Käyttäjätunnukset</a></li>
+            
+                <li class=""><a href="//petrit.net/Linux-kurssi/jarjestelma/tiedosto-oikeudet/">Tiedosto-oikeudet</a></li>
+            
+                <li class=""><a href="//petrit.net/Linux-kurssi/jarjestelma/ohjelmistopaketit/">Ohjelmistopaketit</a></li>
+            
+                <li class="active"><a href="//petrit.net/Linux-kurssi/jarjestelma/pakettien_asentaminen/">Pakettien asentaminen</a></li>
+            
+                <li class=""><a href="//petrit.net/Linux-kurssi/jarjestelma/verkko/">Verkko</a></li>
+            
+        </ul>
+    </nav>
+
+        <div class="content">
+            <article>
+                <div class="page-prevnext">
+                    
+                    <a class="previousinsection" href="//petrit.net/Linux-kurssi/jarjestelma/ohjelmistopaketit/">&lt; Ohjelmistopaketit</a>
+                    
+                    
+                    <a class="nextinsection" href="//petrit.net/Linux-kurssi/jarjestelma/verkko/">Verkko &gt;</a>
+                    
+                </div>
+                <nav id="TableOfContents">
+<ul>
+<li><a href="#pakettivarasto">Pakettivarasto</a></li>
+<li><a href="#paketti">Paketti</a></li>
+<li><a href="#paketinhallintajärjestelmät">Paketinhallintajärjestelmät</a></li>
+<li><a href="#graafinen-paketinhallinta">Graafinen paketinhallinta</a></li>
+<li><a href="#matalan-tason-pakettienhallintaa-komentorivillä">Matalan tason pakettienhallintaa komentorivillä</a></li>
+<li><a href="#korkean-tason-pakettienhallintaa-komentorivillä">Korkean tason pakettienhallintaa komentorivillä</a></li>
+<li><a href="#snap">Snap</a></li>
+<li><a href="#appimage">AppImage</a></li>
+<li><a href="#ero-muihin-käyttöjärjestelmiin">Ero muihin käyttöjärjestelmiin</a></li>
+<li><a href="#tehtäviä">Tehtäviä</a></li>
+</ul>
+</nav>
+                <h1 class="page-title">Pakettien asentaminen</h1>
+                
+
+<p>Linuxeissa paketinhallinnan kautta ohjelmat asennetaan ja poistetaan kätevästi.</p>
+
+<p>Paketinhallintaan käytettävät graafiset ohjelmat toimivat vastaavasti kuin monista
+muista järjestelmistä tutut sovelluskaupat, joista voi valita asennettavia ohjelmia.
+Paketinhallinta on käytettävissä myös komentoriviltä komennoilla <em>apt-get</em> (Debian-johdannaiset),
+<em>yum</em> (RedHat-/Fedora-johdannaiset) tai <em>zypper</em> (OpenSUSE).</p>
+
+<p>Asennetaan esimerkiksi komentoriviltä tarralappujen tai käyntikorttien suunnitteluun sopiva Glabels-ohjelma:</p>
+
+<pre><code class="language-bash">sudo apt-get install glabels
+</code></pre>
+
+<p>Snap-pakettien asentaminen tapahtuu komentoriviltä ohelmalla nimeltä <em>snap</em>.</p>
+
+<p>Esimerkiksi Spotify-ohjelman asentaminen snap-pakettina tapahtuu seuraavasti:</p>
+
+<pre><code class="language-bash">sudo snap install spotify
+</code></pre>
+
+<h1 id="pakettivarasto">Pakettivarasto</h1>
+
+<p>Pakettivarasto, eli pakettilähde, eli repository, on jakelun tekijän palvelimilla (sekä peilipalvelimilla
+ympäri maailmaa) oleva kokoelma ohjelmapaketteja.</p>
+
+<p>Esimerkiksi:</p>
+
+<ul>
+<li>Ubuntun pakettivaraston suomalainen peilipalvelin: <br> <a href="http://fi.archive.ubuntu.com/ubuntu/">http://fi.archive.ubuntu.com/ubuntu/</a></li>
+<li>Version 18.04 pakettilista:<br> <a href="http://fi.archive.ubuntu.com/ubuntu/dists/bionic/main/binary-amd64/">http://fi.archive.ubuntu.com/ubuntu/dists/bionic/main/binary-amd64/</a></li>
+<li>Paketit:<br> <a href="http://fi.archive.ubuntu.com/ubuntu/pool/">http://fi.archive.ubuntu.com/ubuntu/pool/</a></li>
+<li>Pakettivaraston asetus tiedostossa <code>/etc/apt/sources.list</code> riveillä, jotka ovat muotoa:<br>
+<code>deb http://fi.archive.ubuntu.com/ubuntu/ bionic main restricted</code></li>
+</ul>
+
+<p>Paketit on jaoteltu jakelun version mukaan (bionic) ja sen alla muutamaan &quot;tärkeysluokkaan&quot;
+(main, universe, multiverse, restricted)</p>
+
+<ul>
+<li><em>main</em>: jakelun itse ylläpitämät,</li>
+<li><em>universe</em>: yhteisön ylläpitämät,</li>
+<li><em>restricted</em>: suljettuja ajureita yms.,</li>
+<li><em>multiverse</em>: tekijänoikeuksien, patenttien yms. takia rajoitettuja paketteja</li>
+</ul>
+
+<p>Lisäksi on tarjolla käyttäjien / kehittäjien omia repositoryja: Personal Package Archives - PPA</p>
+
+<ul>
+<li><a href="https://launchpad.net/ubuntu/+ppas">https://launchpad.net/ubuntu/+ppas</a></li>
+<li><a href="http://ppa.launchpad.net/">http://ppa.launchpad.net/</a></li>
+</ul>
+
+<p>Pakettivarasto voi olla myös esim. asennus-cd:llä tai -usb:llä, jos se
+tarvitsee toimittaa verkon ulottumattomiin.</p>
+
+<h1 id="paketti">Paketti</h1>
+
+<p>Ohjelmistopaketti on käytännössä:</p>
+
+<ul>
+<li>Kokoelma tiedostoja</li>
+<li>pre-install -skripti, joka suoritetaan ennen paketin asennusta</li>
+<li>post-install -skripti, joka suoritetaan paketin asennuksen jälkeen</li>
+<li>pre-rm -skripti, joka suoritetaan ennen paketin poistoa</li>
+<li>post-rm -skripti, joka suoritetaan paketin poiston jälkeen</li>
+<li>riippuvuudet</li>
+<li>Paketin kuvausteksti</li>
+<li>mahdollisesti paketoijan allekirjoitus, jonka paketinhallinta voi tarkistaa</li>
+</ul>
+
+<p>Esimerkkinä <code>abiword</code>-paketin sisältö:</p>
+
+<pre><code class="language-bash">$ dpkg -L abiword
+/.
+/usr
+/usr/bin
+/usr/bin/abiword
+/usr/lib
+/usr/lib/i386-linux-gnu
+/usr/lib/i386-linux-gnu/abiword-2.9
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/aiksaurus.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/applix.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/babelfish.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/bmp.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/clarisworks.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/collab.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/command.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/docbook.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/eml.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/epub.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/freetranslation.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/garble.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/gdict.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/gimp.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/google.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/hancom.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/hrtext.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/iscii.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/kword.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/latex.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/loadbindings.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/mht.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/mif.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/mswrite.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/opendocument.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/openwriter.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/openxml.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/opml.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/ots.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/paint.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/passepartout.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/pdb.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/pdf.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/presentation.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/s5.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/sdw.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/t602.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/urldict.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/wikipedia.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/wmf.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/wml.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/wordperfect.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/wpg.so
+/usr/lib/i386-linux-gnu/abiword-2.9/plugins/xslfo.so
+/usr/lib/mime
+/usr/lib/mime/packages
+/usr/lib/mime/packages/abiword
+/usr/share
+/usr/share/applications
+/usr/share/applications/abiword.desktop
+/usr/share/pixmaps
+/usr/share/pixmaps/abiword_48.png
+/usr/share/pixmaps/abiword.xpm
+/usr/share/doc
+/usr/share/doc/abiword
+/usr/share/doc/abiword/readme.abw.gz
+/usr/share/doc/abiword/copyright
+/usr/share/doc/abiword/AUTHORS.gz
+/usr/share/doc/abiword/readme.txt.gz
+/usr/share/man
+/usr/share/man/man1
+/usr/share/man/man1/abiword.1.gz
+/usr/share/menu
+/usr/share/menu/abiword
+/usr/share/doc/abiword/changelog.Debian.gz}}}
+</code></pre>
+
+<h1 id="paketinhallintajärjestelmät">Paketinhallintajärjestelmät</h1>
+
+<p>Eri Linux-järjestelmissä käytetään elilaisessa muodossa olevia paketteja. Tyypillisimmät
+paketointimuodot ovat:</p>
+
+<table>
+<thead>
+<tr>
+<th>Tiedoston pääte</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>.deb</td>
+<td>Peräisin Debianista. (Debian, Ubuntu, Mint, ...)</td>
+</tr>
+
+<tr>
+<td>.rpm</td>
+<td>Peräisin Red Hat Linuxista. (Red Hat/Fedora, Mandriva, openSUSE,...)</td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="graafinen-paketinhallinta">Graafinen paketinhallinta</h1>
+
+
+<figure class="floatright floatimage">
+    <a href="//petrit.net/Linux-kurssi/images/ubuntu-software-center.png">
+        <img src="//petrit.net/Linux-kurssi/images/ubuntu-software-center.png" alt="Ubuntun Software centerillä voi selata ohjelmistotarjontaa ja asentaa ohjelmia." />
+    </a>
+    
+    <figcaption>
+        <h4>Ohjelmistovalikoima</h4>
+        <p>
+        Ubuntun Software centerillä voi selata ohjelmistotarjontaa ja asentaa ohjelmia.
+        
+            
+        
+        </p> 
+    </figcaption>
+    
+</figure>
+
+
+<p>Linux-jakeluissa on yleensä tarjolla jokin graafinen, eli ikkunoitu ja hiirellä käytettävä,
+työkalu ohjelmistojen asennukseen. Ubuntussa tämä on Ubuntun Sovellusvalikoima (Ubuntu Software),
+joka toimii mobiililaitteista tuttujen sovelluskauppojen tapaan. Siitä voi valita asennettavia
+ohjelmistoja ja se hoitaa niitä vastaavien ohjelmistopakettien noutamisen pakettivarastosta ja niiden
+asentamisen. Ohjelmien asentaminen vaatii ylläpito-oikeudellisen käyttäjän salasanan ennen pakettien
+asentamista.</p>
+
+<p>Graafiset paketinhallintaohjelmat on tarkoitettu helppokäyttöisiksi ja niillä voidaan helpohkosti:</p>
+
+<ul>
+<li>Selata ohjelmia <em>kategorioina</em></li>
+<li>Hakea <em>hakusanalla</em></li>
+<li>Selata <em>suositeltuja ohjelmia</em></li>
+<li><em>Asentaa</em> ja <em>poistaa</em> ohjelmia</li>
+<li>Päivittää ohjelmia</li>
+<li>Hallita ohjelmalähteitä eli pakettivarastoja (repository)</li>
+<li>Ubuntun <em>Software Center</em> sisältää myös joitain maksullisia ohjelmia ja lehtiä, jotka tulevat eri reittiä.</li>
+</ul>
+
+
+<figure class="floatright floatimage">
+    <a href="//petrit.net/Linux-kurssi/images/ubuntu-pakettivarastot.png">
+        <img src="//petrit.net/Linux-kurssi/images/ubuntu-pakettivarastot.png" alt="Ubuntun pakettivarastoja ja niiden osioita voi aktivoida ja deaktivoida Sovellusvalikoiman asetuksista. Kuvassa aktivoituina main-, universe- ja restricted-osiot." />
+    </a>
+    
+    <figcaption>
+        <h4>Pakettivarastojen aktivointi</h4>
+        <p>
+        Ubuntun pakettivarastoja ja niiden osioita voi aktivoida ja deaktivoida Sovellusvalikoiman asetuksista. Kuvassa aktivoituina main-, universe- ja restricted-osiot.
+        
+            
+        
+        </p> 
+    </figcaption>
+    
+</figure>
+
+
+<p>Graafisissa paketinhallintaohjelmissa, kuten Ubuntun Sovellusvalikoimassa (Ubuntu Software) on yleensä
+keino lisätä uusia pakettivarastoja sekä aktivoida tai deaktivoida olemassa olevia.</p>
+
+<p>Ubuntun Sovellusvalikoima keskittyy tarjoamaan keinon ikkunoitujen suurelle yleisölle suunnattujen
+sovellusten asentamiseen ja postamiseen. Sovellusvalikoima on valikotu eikä se näytä luetteloissaan
+kaikkia saatavilla olevia paketteja.
+<em>Synaptic</em> on toisenlainen graafinen paketinhallintaohjelma, jolla käyttäjä pystyy selaamaan, asentamaan
+ja poistamaan kaikkia yksittäisiä paketteja, mukaan lukien komentoriviohjelmat ja kirjastot.</p>
+
+<h1 id="matalan-tason-pakettienhallintaa-komentorivillä">Matalan tason pakettienhallintaa komentorivillä</h1>
+
+<p>&quot;Matalan tason&quot; paketinhallintaohjelma hoitaa ohjelmistopakettien todellisen
+asentamisen. Debianissa ja sen jälkeläisissä (Ubuntu, Mint, ElementaryOS, jne.) matalan tason
+paketinhallintaohjelma on <code>dpkg</code> ja RedHat-pohjaisissa järjestelmissä puolestaan <code>rpm</code>.</p>
+
+<p>Näistä <code>dpkg</code>-ohjelmalla asennetaan <code>.deb</code>-päätteisiä ohjelmistopaketteja ja
+<code>rpm</code>-ohjelmalla <code>.rpm</code>-päätteisiä paketteja. Paketinhallintaohjelmaa voi käyttää joko suoraan
+komentoriviltä tai jollain korkeamman tason paketinhallintaohjelmalla.</p>
+
+<p>Paketin asentaminen ja poistaminen vaativat ylläpito-oikeudet, eli esimerkiksi Ubuntussa
+<code>dpkg</code>-ohjelman käyttäminen komentoriviltä vaatii <code>sudo</code>-komentoa. Esimerkit paketin asentamisesta
+(install), poistamisesta (remove) ja poistamisesta myös asetustiedostot poistaen (purge):</p>
+
+<pre><code>sudo dpkg -i paketti.deb
+sudo dpkg -r paketti
+sudo dpkg -P paketti
+</code></pre>
+
+<p>Näiden lisäksi paketista voidaan esimerkiksi luetteloida paketin sisältö ja näyttää siitä tietoja.</p>
+
+<h1 id="korkean-tason-pakettienhallintaa-komentorivillä">Korkean tason pakettienhallintaa komentorivillä</h1>
+
+<p>&quot;Korkeamman tason&quot; paketinhallintaohjelmat osaavat käsitellä paketteja monipuolisemmin.</p>
+
+<ul>
+<li>.deb-paketeille <code>apt</code> ja <code>aptitude</code></li>
+<li>.rpm-paketeille <code>yum</code> ja <code>zypper</code></li>
+<li>esim. <code>apt install inkscape</code></li>
+<li>Tunnistavat paketin sen nimellä, ei tiedostonimellä</li>
+<li>Osaavat hakea paketin pakettivarastosta verkosta.</li>
+<li>Osaa selvittää tarvittavat riippuvuudet ja riippuvuuksien riippuvuudet, eli mitä muita
+paketteja on asennettava ja missä järjestyksessä.</li>
+<li>Osaavat ratkoa konflikteja, jos esimerkiksi paketin asentaminen vaatii toisen paketin poistamisen.</li>
+<li>Lisäksi: pakettien poistaminen, tietojen ja statuksen selaaminen, päivittäminen
+
+<ul>
+<li>Pakettilistan päivitys: <code>apt update</code></li>
+<li>Haetaan ja asennetaan paketit, joista on pakettivarastossa pakettilistan mukaan uudempi versio: <code>apt upgrade</code></li>
+<li>Pakettien etsiminen hakusanoilla: <code>apt search music player</code></li>
+<li>Paketin tilan tarkistaminen: <code>apt policy inkscape</code>
+Myös näillä välineillä asentaminen (ja poistaminen) vaatii ylläpito-oikeudet, eli <em>sudo</em>-komennon käytön:</li>
+</ul></li>
+</ul>
+
+<pre><code class="language-bash">sudo apt install inkscape
+sudo apt remove inkscape
+</code></pre>
+
+<p>Sekä graafiset paketinhallintaohjelmat että komentoriviltä suoritettavat korkeamman tason paketinhallintaohjelmat
+ovat helppokäyttöisempiä käyttäliittymiä matalan tason paketinhallintaohjelmille.</p>
+
+<p>Ubuntun ja Debianin käyttämän apt-paketinhallinnan komentoja:</p>
+
+<table>
+<thead>
+<tr>
+<th>Tehtävä</th>
+<th>Komento</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Asennus</td>
+<td><code>sudo apt install &lt;pakettien nimet&gt;</code></td>
+</tr>
+
+<tr>
+<td>Poisto</td>
+<td><code>sudo apt remove &lt;pakettien nimet&gt;</code></td>
+</tr>
+
+<tr>
+<td>Pakettilistan päivitys</td>
+<td><code>sudo apt update</code></td>
+</tr>
+
+<tr>
+<td>Asennettujen pakettien päivitys</td>
+<td><code>sudo apt upgrade</code></td>
+</tr>
+
+<tr>
+<td>Haku</td>
+<td><code>apt search &lt;hakusanoja&gt;</code></td>
+</tr>
+
+<tr>
+<td>Paketin tila</td>
+<td><code>apt policy &lt;paketin nimi&gt;</code></td>
+</tr>
+
+<tr>
+<td>Paketin tiedot</td>
+<td><code>apt show &lt;paketin nimi&gt;</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>Näistä järjestelmään muutoksia tekevät komennot tarvitsevat
+ylläpito-oikeuksia, joten niiden edessä pitää olla komento <code>sudo</code>.</p>
+
+<h1 id="snap">Snap</h1>
+
+<p>Snap-paketoidut ohjelmat asennetaan <code>snap</code>-työkalulla. Se toimii hyvin samalla
+tavalla kuin <code>apt</code>-komento.</p>
+
+<table>
+<thead>
+<tr>
+<th>Tehtävä</th>
+<th>Komento</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Haku</td>
+<td><code>snap find &lt;hakusanoja&gt;</code></td>
+</tr>
+
+<tr>
+<td>Asennus</td>
+<td><code>sudo snap install &lt;paketin nimi&gt;</code></td>
+</tr>
+
+<tr>
+<td>Poisto</td>
+<td><code>sudo snap remove &lt;paketin nimi&gt;</code></td>
+</tr>
+
+<tr>
+<td>Paketin tiedot</td>
+<td><code>snap info &lt;paketin nimi&gt;</code></td>
+</tr>
+
+<tr>
+<td>Luettele asennetut</td>
+<td><code>snap list</code></td>
+</tr>
+
+<tr>
+<td>Päivitä valittu tai kaikki</td>
+<td><code>sudo snap refresh [paketin nimi]</code></td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="appimage">AppImage</h1>
+
+<p>AppImage-paketteina jaettavat ohjelmat eivät vaadi varsinaista asentamista.
+Paketti vain ladataan omalle koneelle, siihen annetaan käyttäjälle suoritusoikeus
+ja sen jälkeen sen voi käynnistää.</p>
+
+<p>Esimerkki tällä tavalla ladattavasta ohjelmast on avoimen lähdekoodin
+videoeditointiohjelma <a href="https://www.openshot.org/">OpenShot</a>.
+OpenShot löytyy myös esimerkiksi Ubuntun omasta pakettivarastosta, mutta
+AppImagena ladattavissa on usein uudempi versio.</p>
+
+<h1 id="ero-muihin-käyttöjärjestelmiin">Ero muihin käyttöjärjestelmiin</h1>
+
+<ul>
+<li>Windows
+
+<ul>
+<li>Ohjelmat asentuvat <em>c:\Program Files\&lt;ohjelman nimi&gt;</em> -kansioon.</li>
+<li>Ohjelmapaketit sisältävät kaikki omat tarpeensa käyttöjärjestelmän tarjoamia palveluita
+lukuun ottamatta.</li>
+<li>Osa asennuspaketeista itse ajettavia .exe-tiedostoja, ei vain paketteja.</li>
+</ul></li>
+<li>MacOS
+
+<ul>
+<li>Ohjelmapaketit levykuvina</li>
+<li>Ohjelmat asentuvat hakemistoon <em>/Applications/ohjelma.app/</em> tai käyttäjän kotihakemistossa
+olevaan vastaavaan hakemistoon.</li>
+<li>Ohjelmapaketit sisältävät kaikki omat tarpeensa käyttöjärjestelmän tarjoamia palveluita
+lukuun ottamatta.</li>
+<li>Ohjelmia suoritetaan &quot;hiekkalaatikossa&quot;.</li>
+</ul></li>
+<li>Linux (paketinhallinta)
+
+<ul>
+<li>Paketin tiedostot asentuvat eri puolille tiedostojärjestelmää</li>
+<li>Paketinhallinta pitää kirjaa paketeista ja niihin liittyvistä tiedostoista</li>
+<li>Tiedostojen paikat eivät määräydy paketin vaan merkityksensä mukaan.</li>
+<li>Ohjelman asennus on pilkottu usein useampaan pakettiin, sillä osa tarvittavista kirjastoista
+voi olla yhteisiä monen muun ohjelman kanssa.</li>
+</ul></li>
+<li>Linux (snap)
+
+<ul>
+<li>Ohjelmapaketit levykuvina ja asentuu levyllä yhteen paikkaan.</li>
+<li>Ohjelmat asentuvat keskitetystä <a href="https://snapcraft.io">Snapcraft</a>-ohjelmavarastosta.</li>
+<li>Ohjelmapaketit sisältävät kaikki omat tarpeensa käyttöjärjestelmän tarjoamia peruspalveluita
+lukuun ottamatta.</li>
+<li>Ohjelmat suoritetaan oletuksena &quot;hiekkalaatikossa&quot;.</li>
+</ul></li>
+<li>Linux (AppImage)
+
+<ul>
+<li>Ohjelmapaketit levykuvina</li>
+<li>Käyttäjä voi kopioida mihin haluaa</li>
+<li>Ohjelmapaketit sisältävät kaikki omat tarpeensa käyttöjärjestelmän tarjoamia peruspalveluita
+lukuun ottamatta.</li>
+<li>Voi olla useampia versioita (tiedostoja) yhtä aikaa.</li>
+</ul></li>
+</ul>
+
+<p>Kun ohjelmien tarvitsemat osat on pilkottu useampaan pakettiin, voivat eri ohjelmat käyttää yhteisiä osia
+mainitsemalla ne omassa paketissaan riippuvuutena. Tämä on mahdollista avoimen lähdekoodin vuoksi.
+Tästä on <strong>hyötyä</strong>:</p>
+
+<ul>
+<li>Ohjelmistot vievät levyltä vähemmän tilaa, kun kirjastot eivät ole moninkertaisesti eri ohjelmien mukana.</li>
+<li>Päivitykset, myös tietoturvapäivitykset, ovat yksinkertaisempia, kun tarvitsee päivittää vain
+rikkinäisen kirjaston paketti, ei kaikkia sitä käyttäviä paketteja. (Esimerkiksi Zlib-kirjaston
+haavoittuvuus)</li>
+</ul>
+
+<p><strong>Haittoina</strong> puolestaan voidaan mainita:</p>
+
+<ul>
+<li>Ohjelmistopakettien ylläpito täytyy olla koordinoidumpaa, jotta ohjelmistot toimivat esimerkiksi kirjaston
+saman version kanssa.</li>
+<li>Virallisten pakettivarastojen ulkopuolisten pakettien ylläpito voi olla hankalampaa, ellei
+tee niistä &quot;itseriittoisia&quot; ja samalla suurempia.</li>
+</ul>
+
+<h1 id="tehtäviä">Tehtäviä</h1>
+
+<div class="exercises">
+    <h1 id="tehtävät-5">Tehtävät 5</h1>
+
+<p>Käynnistä jokin työpöytä-Linux ja tee tehtävät siinä.
+Kuvakaappauksen voi ottaa <em>PrintScreen</em>-näppäimellä.
+Vastaa tiedostoon <code>tehtava-5.odt</code>.</p>
+
+<ol>
+<li>Asenna vektoripiirto-ohjelma Inkscape. (graafisesti tai komentoriviltä) Käynnistä se ja ota siitä kuvakaappaus.</li>
+<li>Tutki, löytyykö pakettivarastosta peli nimeltä <em>Frozen-Bubble</em>.
+
+<ul>
+<li>Jos ei löydy, avaa sovellusvalikoiman (Ubuntu Software) valikosta kohta &quot;Ohjelmistot ja päivitykset&quot;
+(Software &amp; Updates) ja lisää sieltä <em>universe</em>-pakettivarasto. Tämän jälkeen sovellusvalikoima päivittää
+pakettilistan ja voit etsiä uudelleen Frozen-Bubblea. (paketin nimi <code>frozen-bubble</code>)</li>
+<li>Asenna Frozen-Bubble, käynnistä se ja ota käynnissä olevasta pelistä kuvakaappaus.</li>
+<li>(Jos ohjelmaa ei vieläkään löydy sovellusvalikoimasta, käytä asentamiseen komentorityökaluja.)</li>
+</ul></li>
+<li>Löytyvätkö valitsemastasi jakelusta ohjelmat Geary, Marble, Clementine ja Hugin? Mitä ohjelmia ne ovat?</li>
+<li>Selvitä pakettien dokumentaatiohakemistosta, montako tekijää (author) on merkitty ohjelmalle
+<em>eog</em> (Eye of Gnome). Mistä löysit tiedon?
+Jos ohjelmaa <em>eog</em> ei ole asennettuna, tutki sen sijaan ohjelmaa <em>wget</em>.</li>
+<li>Etsi <code>snap</code>-työkalulla laivanupotuspeli (hakusana: &quot;battleship&quot;) ja asenna se. Käynnistä ja ota kuvakaappaus.</li>
+</ol>
+
+</div>
+
+                <div class="page-prevnext">
+                    
+                    <a class="previousinsection" href="//petrit.net/Linux-kurssi/jarjestelma/ohjelmistopaketit/">&lt; Ohjelmistopaketit</a>
+                    
+                    
+                    <a class="nextinsection" href="//petrit.net/Linux-kurssi/jarjestelma/verkko/">Verkko &gt;</a>
+                    
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <div class="footer-link">
+            <span><a href="mailto:linux@petrit.net" target="_blank">Email</a></span>
+            
+            
+            <span><a href="https://github.com/petritnet/linux-kurssi/" target="_blank">GitHub</a></span>
+        </div>
+        <div class="copyright inner">
+            <p>
+                <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.fi"><img alt="Creative Commons Lisenssi" style="border-width:0" src="//i.creativecommons.org/l/by-sa/3.0/88x31.png" /></a>
+                <br />Sisällön käyttöoikeutta koskee <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.fi">Creative Commons Nimeä-Tarttuva 4.0 Suomi-lisenssi</a>.
+            </p>
+            
+        </div>
+    </footer>
+    
+    <script src="//petrit.net/Linux-kurssi//js/highlight.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+
+</body>
+</html>
+�B�B0h      i6�1i6�1H��/i?�   k    O^partitionKey=%28https%2Cpetrit.net%29,:https://petrit.net/Linux-kurssi/jarjestelma/pakettien_asentaminen/ necko:classified 1 peer-ip-address 95.211.144.79 peer-port 443 strongly-framed 1 security-info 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 request-method GET response-head HTTP/2 200 
+last-modified: Thu, 21 Nov 2019 19:23:39 GMT
+accept-ranges: bytes
+content-length: 25414
+content-type: text/html
+date: Mon, 08 Dec 2025 11:27:44 GMT
+server: Apache
+X-Firefox-Spdy: h2
+ original-response-headers last-modified: Thu, 21 Nov 2019 19:23:39 GMT
+accept-ranges: bytes
+content-length: 25414
+content-type: text/html
+date: Mon, 08 Dec 2025 11:27:44 GMT
+server: Apache
+X-Firefox-Spdy: h2
+ ctid 1 net-response-time-onstart 294 net-response-time-onstop 315   cF
